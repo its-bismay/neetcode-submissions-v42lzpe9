@@ -1,21 +1,15 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-
         if len(s) != len(t):
             return False
-            
-        freqS = {}
-        freqT = {}
-        for ch in s:
-            freqS[ch] = 1 + freqS.get(ch, 0)
-
-        for ch in t:
-            freqT[ch] = 1 + freqT.get(ch, 0)
         
-        for k, v in freqS.items():
-            if k not in freqT or freqS[k] != freqT[k]:
-                return False
+        smap = {}
+        tmap = {}
 
-        return True
-
+        for i in range(len(s)):
+            s_char = s[i]
+            t_char = t[i]
+            smap[s_char] = 1 + smap.get(s_char, 0)
+            tmap[t_char] = 1 + tmap.get(t_char, 0)
         
+        return True if smap == tmap else False
